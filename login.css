@@ -1,0 +1,304 @@
+/* ========================================
+   PHOTOSHARE — LOGIN PAGE
+======================================== */
+
+.auth-page {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(108, 99, 255, 0.15),
+            transparent 35%
+        ),
+        var(--bg);
+}
+
+
+/* ========================================
+   AUTH CONTAINER
+======================================== */
+
+.auth-container {
+    width: 100%;
+    max-width: 430px;
+
+    padding: 38px;
+
+    background: rgba(23, 26, 34, 0.95);
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.35);
+
+    backdrop-filter: blur(12px);
+}
+
+
+/* ========================================
+   BRAND
+======================================== */
+
+.brand {
+    text-align: center;
+
+    margin-bottom: 32px;
+}
+
+
+.brand h1 {
+    font-size: 38px;
+    font-weight: 700;
+
+    letter-spacing: -1px;
+
+    margin-bottom: 8px;
+}
+
+
+.brand p {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+}
+
+
+/* ========================================
+   AUTH SECTIONS
+======================================== */
+
+.auth-container section h2 {
+    font-size: 24px;
+
+    margin-bottom: 7px;
+}
+
+
+.auth-container section > p {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   FORMS
+======================================== */
+
+.auth-container form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 17px;
+
+    margin-top: 25px;
+}
+
+
+.auth-container form div {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+
+.auth-container label {
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: var(--text);
+}
+
+
+.auth-container input {
+    width: 100%;
+
+    padding: 13px 14px;
+
+    background: var(--surface-light);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+
+    border-radius: 9px;
+
+    outline: none;
+
+    font-size: 14px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.auth-container input::placeholder {
+    color: #6f7788;
+}
+
+
+.auth-container input:hover {
+    border-color: #3a4050;
+}
+
+
+.auth-container input:focus {
+    border-color: var(--accent);
+
+    box-shadow:
+        0 0 0 3px rgba(108, 99, 255, 0.12);
+
+    background: #222633;
+}
+
+
+/* ========================================
+   SUBMIT BUTTON
+======================================== */
+
+.auth-container form button[type="submit"] {
+    width: 100%;
+
+    margin-top: 5px;
+
+    padding: 13px 16px;
+
+    background: var(--accent);
+
+    color: white;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.auth-container form button[type="submit"]:hover {
+    background: var(--accent-hover);
+
+    box-shadow:
+        0 8px 20px rgba(108, 99, 255, 0.2);
+
+    transform: translateY(-1px);
+}
+
+
+.auth-container form button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+
+/* ========================================
+   SWITCH LOGIN / SIGNUP
+======================================== */
+
+.auth-container section > p:last-child {
+    margin-top: 25px;
+
+    text-align: center;
+
+    font-size: 13px;
+
+    color: var(--text-secondary);
+}
+
+
+.auth-container section > p:last-child button {
+    padding: 0;
+
+    margin-left: 3px;
+
+    background: none;
+
+    color: var(--accent);
+
+    font-size: inherit;
+
+    font-weight: 600;
+}
+
+
+.auth-container section > p:last-child button:hover {
+    color: var(--accent-hover);
+
+    text-decoration: underline;
+}
+
+
+/* ========================================
+   ERROR / STATUS MESSAGE
+======================================== */
+
+#loginMessage,
+#signupMessage {
+    min-height: 20px;
+
+    margin-top: 15px;
+
+    text-align: center;
+
+    font-size: 13px;
+}
+
+
+/* ========================================
+   PASSWORD INPUT
+======================================== */
+
+#loginPassword,
+#signupPassword,
+#confirmPassword {
+    letter-spacing: 0.3px;
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 500px) {
+
+    .auth-page {
+        padding: 15px;
+    }
+
+
+    .auth-container {
+        padding: 28px 20px;
+
+        border-radius: 15px;
+    }
+
+
+    .brand h1 {
+        font-size: 32px;
+    }
+
+
+    .auth-container section h2 {
+        font-size: 22px;
+    }
+
+}

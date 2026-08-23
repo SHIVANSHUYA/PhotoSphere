@@ -1,0 +1,981 @@
+/* ========================================
+   PHOTOSHARE — APP
+======================================== */
+
+
+/* ========================================
+   APP LAYOUT
+======================================== */
+
+.app {
+    min-height: 100vh;
+
+    display: flex;
+
+    background: var(--bg);
+}
+
+
+/* ========================================
+   SIDEBAR
+======================================== */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 24px 14px;
+
+    background: var(--surface);
+
+    border-right: 1px solid var(--border);
+
+    z-index: 100;
+}
+
+
+.sidebar-header {
+    padding: 4px 12px;
+
+    margin-bottom: 32px;
+}
+
+
+.sidebar-header h1 {
+    font-size: 24px;
+
+    font-weight: 700;
+
+    letter-spacing: -0.5px;
+}
+
+
+/* ========================================
+   NAVIGATION
+======================================== */
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+}
+
+
+.nav-item {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 12px 14px;
+
+    background: transparent;
+
+    color: var(--text-secondary);
+
+    border-radius: 9px;
+
+    font-size: 14px;
+
+    text-align: left;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.15s ease;
+}
+
+
+.nav-item span:first-child {
+    width: 22px;
+
+    display: flex;
+    justify-content: center;
+
+    font-size: 17px;
+}
+
+
+.nav-item:hover {
+    background: var(--surface-light);
+
+    color: var(--text);
+
+    transform: translateX(2px);
+}
+
+
+.nav-item.active {
+    background: var(--accent);
+
+    color: white;
+}
+
+
+.nav-item.active:hover {
+    background: var(--accent-hover);
+
+    transform: none;
+}
+
+
+/* ========================================
+   SIDEBAR USER
+======================================== */
+
+.sidebar-bottom {
+    margin-top: auto;
+
+    padding-top: 18px;
+
+    border-top: 1px solid var(--border);
+}
+
+
+.user-info {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 4px 5px;
+
+    margin-bottom: 14px;
+}
+
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--accent);
+
+    color: white;
+
+    border-radius: 50%;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+.user-info p {
+    max-width: 150px;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+
+    text-overflow: ellipsis;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+.user-info small {
+    display: block;
+
+    max-width: 150px;
+
+    margin-top: 3px;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+
+    text-overflow: ellipsis;
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+}
+
+
+#logoutBtn {
+    width: 100%;
+
+    padding: 10px 12px;
+
+    background: transparent;
+
+    color: var(--danger);
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+#logoutBtn:hover {
+    background: rgba(255, 92, 92, 0.08);
+
+    border-color: rgba(255, 92, 92, 0.35);
+}
+
+
+/* ========================================
+   MAIN CONTENT
+======================================== */
+
+.main-content {
+    width: calc(100% - 250px);
+
+    min-height: 100vh;
+
+    margin-left: 250px;
+
+    padding: 32px 42px;
+}
+
+
+/* ========================================
+   TOP BAR
+======================================== */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-bottom: 24px;
+
+    border-bottom: 1px solid var(--border);
+
+    margin-bottom: 30px;
+}
+
+
+.topbar h2 {
+    font-size: 29px;
+
+    letter-spacing: -0.5px;
+
+    margin-bottom: 5px;
+}
+
+
+.topbar p {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+}
+
+
+/* ========================================
+   CONTENT SECTIONS
+======================================== */
+
+.content-section {
+    width: 100%;
+}
+
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 22px;
+}
+
+
+.section-header h3 {
+    font-size: 21px;
+
+    margin-bottom: 5px;
+}
+
+
+.section-header p {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+}
+
+
+/* ========================================
+   PHOTO GRID
+======================================== */
+
+.photo-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fill, minmax(230px, 1fr));
+
+    gap: 20px;
+}
+
+
+/* ========================================
+   PHOTO CARD
+======================================== */
+
+.photo-card {
+    overflow: hidden;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.photo-card:hover {
+    transform: translateY(-3px);
+
+    border-color: #3a4050;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ========================================
+   PHOTO
+======================================== */
+
+.photo-container {
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background: var(--surface-light);
+}
+
+
+.photo-container img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+.photo-container img[src=""] {
+    display: none;
+}
+
+
+/* ========================================
+   PHOTO INFORMATION
+======================================== */
+
+.photo-info {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    padding: 13px 14px;
+}
+
+
+.photo-info strong {
+    overflow: hidden;
+
+    white-space: nowrap;
+
+    text-overflow: ellipsis;
+
+    font-size: 14px;
+}
+
+
+.photo-info span {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+}
+
+
+/* ========================================
+   UPLOAD
+======================================== */
+
+.upload-container {
+    width: 100%;
+    max-width: 650px;
+
+    padding: 30px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+}
+
+
+.upload-container label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+.upload-container input[type="file"] {
+    width: 100%;
+
+    padding: 12px;
+
+    margin-bottom: 20px;
+
+    background: var(--surface-light);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    font-size: 13px;
+}
+
+
+.upload-container input[type="file"]::file-selector-button {
+    padding: 7px 12px;
+
+    margin-right: 10px;
+
+    background: var(--accent);
+
+    color: white;
+
+    border: none;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+
+/* ========================================
+   UPLOAD PREVIEW
+======================================== */
+
+#uploadPreview {
+    width: 100%;
+
+    margin-bottom: 20px;
+}
+
+
+#uploadPreview:empty {
+    display: none;
+}
+
+
+#uploadPreview img {
+    width: 100%;
+
+    max-height: 450px;
+
+    display: block;
+
+    object-fit: contain;
+
+    border-radius: 10px;
+
+    background: var(--surface-light);
+}
+
+
+/* ========================================
+   UPLOAD BUTTON
+======================================== */
+
+#uploadBtn {
+    padding: 12px 22px;
+
+    background: var(--accent);
+
+    color: white;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        transform 0.15s ease;
+}
+
+
+#uploadBtn:hover {
+    background: var(--accent-hover);
+
+    transform: translateY(-1px);
+}
+
+
+#uploadBtn:active {
+    transform: translateY(0);
+}
+
+
+#uploadStatus {
+    min-height: 20px;
+
+    margin-top: 14px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+}
+
+
+/* ========================================
+   METADATA
+======================================== */
+
+#metadataContainer {
+    width: 100%;
+
+    max-width: 700px;
+
+    padding: 25px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+}
+
+
+#metadataContainer p {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+}
+
+
+/* ========================================
+   EMPTY STATES
+======================================== */
+
+.photo-grid:empty::before {
+    content: "No photos yet.";
+
+    display: block;
+
+    grid-column: 1 / -1;
+
+    padding: 60px 20px;
+
+    text-align: center;
+
+    color: var(--text-secondary);
+
+    background: var(--surface);
+
+    border: 1px dashed var(--border);
+
+    border-radius: var(--radius);
+}
+
+
+/* ========================================
+   RESPONSIVE — TABLET
+======================================== */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 80px;
+
+        padding: 22px 10px;
+    }
+
+
+    .sidebar-header {
+        padding: 4px;
+
+        text-align: center;
+    }
+
+
+    .sidebar-header h1 {
+        font-size: 0;
+    }
+
+
+    .sidebar-header h1::after {
+        content: "P";
+
+        font-size: 24px;
+    }
+
+
+    .nav-item {
+        justify-content: center;
+
+        padding: 13px 8px;
+    }
+
+
+    .nav-item span:last-child {
+        display: none;
+    }
+
+
+    .sidebar-bottom {
+        padding-top: 15px;
+    }
+
+
+    .user-info {
+        justify-content: center;
+    }
+
+
+    .user-info > div:not(.user-avatar) {
+        display: none;
+    }
+
+
+    #logoutBtn {
+        font-size: 0;
+
+        padding: 10px;
+    }
+
+
+    #logoutBtn::after {
+        content: "↪";
+
+        font-size: 18px;
+    }
+
+
+    .main-content {
+        width: calc(100% - 80px);
+
+        margin-left: 80px;
+
+        padding: 28px;
+    }
+
+}
+
+
+/* ========================================
+   RESPONSIVE — MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .sidebar {
+        width: 65px;
+
+        padding: 15px 7px;
+    }
+
+
+    .main-content {
+        width: calc(100% - 65px);
+
+        margin-left: 65px;
+
+        padding: 20px 14px;
+    }
+
+
+    .topbar {
+        margin-bottom: 22px;
+    }
+
+
+    .topbar h2 {
+        font-size: 24px;
+    }
+
+
+    .section-header h3 {
+        font-size: 18px;
+    }
+
+
+    .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+
+    .photo-info {
+        padding: 10px;
+    }
+
+
+    .photo-info strong {
+        font-size: 12px;
+    }
+
+
+    .photo-info span {
+        font-size: 10px;
+    }
+
+
+    .upload-container {
+        padding: 20px;
+    }
+
+}
+
+
+/* ========================================
+   VERY SMALL SCREENS
+======================================== */
+
+@media (max-width: 380px) {
+
+    .photo-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* ========================================
+   PHOTO VIEWER / FULLSCREEN
+======================================== */
+
+.photo-viewer {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+
+    background: rgba(0, 0, 0, 0.92);
+
+    backdrop-filter: blur(8px);
+}
+
+
+.photo-viewer[hidden] {
+    display: none;
+}
+
+
+.viewer-content {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+}
+
+
+#viewerImage {
+    max-width: 95vw;
+    max-height: 85vh;
+
+    object-fit: contain;
+
+    border-radius: 8px;
+
+    user-select: none;
+}
+
+
+.viewer-close {
+    position: fixed;
+
+    top: 20px;
+    right: 25px;
+
+    z-index: 1001;
+
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.1);
+
+    color: white;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    border-radius: 50%;
+
+    font-size: 30px;
+    line-height: 1;
+
+    transition:
+        background 0.2s ease,
+        transform 0.15s ease;
+}
+
+
+.viewer-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+
+    transform: scale(1.05);
+}
+
+
+.viewer-actions {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+
+.download-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 22px;
+
+    background: var(--accent);
+
+    color: white;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        transform 0.15s ease;
+}
+
+
+.download-btn:hover {
+    background: var(--accent-hover);
+
+    transform: translateY(-1px);
+}
+
+
+@media (max-width: 600px) {
+
+    .photo-viewer {
+        padding: 15px;
+    }
+
+
+    #viewerImage {
+        max-width: 96vw;
+        max-height: 80vh;
+    }
+
+
+    .viewer-close {
+        top: 15px;
+        right: 15px;
+    }
+
+}
+/* ========================================
+   UPLOADER TAG
+======================================== */
+
+.photo-uploader {
+    color: var(--accent);
+
+    font-size: 13px !important;
+
+    font-weight: 600;
+}
+
+
+/* ========================================
+   DELETE BUTTON
+======================================== */
+
+.delete-photo-btn {
+    width: 100%;
+
+    margin-top: 8px;
+
+    padding: 8px 10px;
+
+    background: transparent;
+
+    color: var(--danger);
+
+    border: 1px solid rgba(255, 92, 92, 0.3);
+
+    border-radius: 7px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+.delete-photo-btn:hover {
+    background: rgba(255, 92, 92, 0.1);
+
+    border-color: var(--danger);
+}
