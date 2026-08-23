@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/app.css">
+    <title>PhotoSphere</title>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- =========================
+             SIDEBAR
+        ========================== -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-header">
+                <h1>PhotoSphere</h1>
+            </div>
+
+
+            <nav class="navigation">
+
+                <button
+                    class="nav-item active"
+                    data-section="photos"
+                    type="button"
+                >
+                    <span>📷</span>
+                    <span>Photos</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-section="upload"
+                    type="button"
+                >
+                    <span>⬆️</span>
+                    <span>Upload</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-section="past"
+                    type="button"
+                >
+                    <span>🕘</span>
+                    <span>Past Photos</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-section="metadata"
+                    type="button"
+                >
+                    <span>📊</span>
+                    <span>Metadata</span>
+                </button>
+
+            </nav>
+
+
+            <!-- User area -->
+
+            <div class="sidebar-bottom">
+
+                <div class="user-info">
+
+                    <div class="user-avatar">
+                        U
+                    </div>
+
+                    <div>
+                        <p id="username">Username</p>
+                        <small id="userEmail">
+                            user@email.com
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <button
+                    id="logoutBtn"
+                    type="button"
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- =========================
+             MAIN CONTENT
+        ========================== -->
+
+        <main class="main-content">
+
+            <!-- Top bar -->
+
+            <header class="topbar">
+
+                <div>
+                    <h2 id="pageTitle">Photos</h2>
+                    <p id="pageDescription">
+                        Your shared memories
+                    </p>
+                </div>
+
+            </header>
+
+
+
+            <!-- =========================
+                 PHOTOS SECTION
+            ========================== -->
+
+            <section
+                id="photosSection"
+                class="content-section"
+            >
+
+                <div class="section-header">
+
+                    <div>
+                        <h3>Photos</h3>
+
+                        <p>
+                            Your latest uploaded photos
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Photos will be inserted here -->
+
+                <div
+                    id="photoGrid"
+                    class="photo-grid"
+                >
+
+                    <!-- Example photo card -->
+
+                    <article class="photo-card">
+
+                        <div class="photo-container">
+                            <img
+                                src=""
+                                alt="Photo"
+                            >
+                        </div>
+
+                        <div class="photo-info">
+
+                            <strong>
+                                Username
+                            </strong>
+
+                            <span>
+                                22 August 2026
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =========================
+                 UPLOAD SECTION
+            ========================== -->
+
+            <section
+                id="uploadSection"
+                class="content-section"
+                hidden
+            >
+
+                <div class="section-header">
+
+                    <div>
+                        <h3>Upload Photo</h3>
+
+                        <p>
+                            Share a new memory
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="upload-container">
+
+                    <label for="photoInput">
+                        Select a photo
+                    </label>
+
+                    <input
+                        type="file"
+                        id="photoInput"
+                        accept="image/*"
+                    >
+
+
+                    <div id="uploadPreview">
+                        <!-- Image preview will appear here -->
+                    </div>
+
+
+                    <button
+                        id="uploadBtn"
+                        type="button"
+                    >
+                        Upload Photo
+                    </button>
+
+
+                    <p id="uploadStatus"></p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =========================
+                 PAST PHOTOS SECTION
+            ========================== -->
+
+            <section
+                id="pastSection"
+                class="content-section"
+                hidden
+            >
+
+                <div class="section-header">
+
+                    <div>
+                        <h3>Past Photos</h3>
+
+                        <p>
+                            Browse your previous uploads
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="pastPhotoGrid"
+                    class="photo-grid"
+                >
+
+                    <!-- Past photos will be loaded here -->
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =========================
+                 METADATA SECTION
+            ========================== -->
+
+            <section
+                id="metadataSection"
+                class="content-section"
+                hidden
+            >
+
+                <div class="section-header">
+
+                    <div>
+                        <h3>Metadata</h3>
+
+                        <p>
+                            Information about your photos
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div id="metadataContainer">
+
+                    <p>
+                        Select a photo to view its metadata.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+    <!-- ========================================
+     PHOTO VIEWER
+======================================== -->
+
+<div id="photoViewer" class="photo-viewer" hidden>
+
+    <button
+        id="closePhotoViewer"
+        class="viewer-close"
+        type="button"
+        aria-label="Close"
+    >
+        ×
+    </button>
+
+
+    <div class="viewer-content">
+
+        <img
+            id="viewerImage"
+            src=""
+            alt="Full size photo"
+        >
+
+
+        <div class="viewer-actions">
+
+            <a
+                id="downloadPhoto"
+                class="download-btn"
+                href="#"
+                download
+            >
+                Download
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+    <!-- App JavaScript -->
+     <script type="module" src="js/app.js"></script>
+<script type="module" src="js/photos.js"></script>
+<script type="module" src="js/upload.js"></script>
+<script type="module" src="js/metadata.js"></script>
+
+    <script>
+
+        const navItems = document.querySelectorAll(".nav-item");
+
+        const sections = {
+            photos: document.getElementById("photosSection"),
+            upload: document.getElementById("uploadSection"),
+            past: document.getElementById("pastSection"),
+            metadata: document.getElementById("metadataSection")
+        };
+
+        const pageTitle = document.getElementById("pageTitle");
+        const pageDescription = document.getElementById("pageDescription");
+
+
+        const sectionInfo = {
+
+            photos: {
+                title: "Photos",
+                description: "Your shared memories"
+            },
+
+            upload: {
+                title: "Upload",
+                description: "Share a new memory"
+            },
+
+            past: {
+                title: "Past Photos",
+                description: "Browse your previous uploads"
+            },
+
+            metadata: {
+                title: "Metadata",
+                description: "Information about your photos"
+            }
+
+        };
+
+
+        navItems.forEach(item => {
+
+            item.addEventListener("click", () => {
+
+                const selectedSection =
+                    item.dataset.section;
+
+
+                // Remove active state
+
+                navItems.forEach(navItem => {
+                    navItem.classList.remove("active");
+                });
+
+
+                // Activate selected item
+
+                item.classList.add("active");
+
+
+                // Hide all sections
+
+                Object.values(sections).forEach(section => {
+                    section.hidden = true;
+                });
+
+
+                // Show selected section
+
+                sections[selectedSection].hidden = false;
+
+
+                // Update page title
+
+                pageTitle.textContent =
+                    sectionInfo[selectedSection].title;
+
+                pageDescription.textContent =
+                    sectionInfo[selectedSection].description;
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

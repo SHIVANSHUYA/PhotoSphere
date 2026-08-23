@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+
+    <title>Login • PhotoSphere</title>
+</head>
+
+<body class="auth-page">
+
+    <main>
+
+        <div class="auth-container">
+
+            <div class="brand">
+                <h1>PhotoSphere</h1>
+                <p>Share your moments. Keep your memories.</p>
+            </div>
+
+
+            <!-- LOGIN -->
+
+            <section id="loginSection">
+
+                <h2>Welcome back</h2>
+                <p>Login to continue to PhotoSphere.</p>
+
+                <form id="loginForm">
+
+                    <div>
+                        <label for="loginEmail">Email</label>
+
+                        <input
+                            type="email"
+                            id="loginEmail"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </div>
+
+
+                    <div>
+                        <label for="loginPassword">Password</label>
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+                    </div>
+
+
+                    <button type="submit">
+                        Login
+                    </button>
+
+                </form>
+
+
+                <p id="loginMessage"></p>
+
+
+                <p>
+                    Don't have an account?
+                    <button type="button" id="showSignupBtn">
+                        Create one
+                    </button>
+                </p>
+
+            </section>
+
+
+
+            <!-- SIGN UP -->
+
+            <section id="signupSection" hidden>
+
+                <h2>Create your account</h2>
+                <p>Join PhotoSphere and start sharing.</p>
+
+                <form id="signupForm">
+
+                    <div>
+                        <label for="signupUsername">Username</label>
+
+                        <input
+    type="text"
+    id="signupUsername"
+    placeholder="Choose a username"
+    required
+    minlength="3"
+    maxlength="30"
+>
+                    </div>
+
+
+                    <div>
+                        <label for="signupEmail">Email</label>
+
+                        <input
+                            type="email"
+                            id="signupEmail"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </div>
+
+
+                    <div>
+                        <label for="signupPassword">Password</label>
+
+                        <input
+                            type="password"
+                            id="signupPassword"
+                            name="password"
+                            placeholder="Create a password"
+                            required
+                        >
+                    </div>
+
+
+                    <div>
+                        <label for="confirmPassword">
+                            Confirm Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            placeholder="Confirm your password"
+                            required
+                        >
+                    </div>
+
+
+                    <button type="submit">
+                        Create Account
+                    </button>
+<p id="signupMessage"></p>
+                </form>
+
+
+                
+
+
+                <p>
+                    Already have an account?
+                    <button type="button" id="showLoginBtn">
+                        Login
+                    </button>
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        const loginSection = document.getElementById("loginSection");
+        const signupSection = document.getElementById("signupSection");
+
+        const showSignupBtn = document.getElementById("showSignupBtn");
+        const showLoginBtn = document.getElementById("showLoginBtn");
+
+
+        showSignupBtn.addEventListener("click", () => {
+
+            loginSection.hidden = true;
+            signupSection.hidden = false;
+
+        });
+
+
+        showLoginBtn.addEventListener("click", () => {
+
+            signupSection.hidden = true;
+            loginSection.hidden = false;
+
+        });
+
+    </script>
+
+<script type="module" src="js/auth.js"></script>
+</body>
+</html>
